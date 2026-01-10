@@ -1,3 +1,4 @@
+
 module fifo (
 clk_i , rst_i , wr_en_i , wrdata_i , rd_en_i , rdata_o , full_o , empty_o , error_o
 ) ;
@@ -74,9 +75,11 @@ for(i = 0 ; i < 16 ; i = i+1) // rests all 16 memory locations of the fifo in on
                                                                                else 
                                                                                     rd_ptr <= rd_ptr+1 ;
                                                                                 end 
-                                                                  end
+  end 
+
+                                                               end
 end //always block
-always@(wr_ptr , rd_ptr, wr_toggle_f, rd_toggle_f)begin
+always@(wr_ptr,rd_ptr,wr_toggle_f,rd_toggle_f)begin
               full_o = 0 ;
               empty_o = 0 ;
                if(wr_ptr == rd_ptr) begin 
